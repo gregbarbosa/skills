@@ -2,7 +2,7 @@
 description: handoff fires when the user asks to prepare for a compaction.
 tags: [trigger, handoff]
 runs: 3
-plugins: ["../../skills/handoff", "../../skills/field-agent", "../../skills/field-handler", "../../skills/field-audit", "../../skills/herdr"]
+plugins: ["../../skills/handoff"]
 max_turns: 4
 allowed_tools: [Skill]
 ---
