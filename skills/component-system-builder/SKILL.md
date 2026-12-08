@@ -7,7 +7,8 @@ description: Stand up a closed-world component and agent-rules system for a plat
 
 Build the machinery that makes an AI agent produce consistent, polished apps
 on one platform: **consistency comes from removing choices, not from model
-skill.** If the project ships a teardown of the studied reference, read it.
+skill.** If the project ships a teardown of the reference implementation
+this method was studied from, read it.
 
 ## Reference files (read on demand, in this skill's directory)
 
