@@ -48,7 +48,7 @@ Without `-a`, `npx skills add gregbarbosa/skills -g -y` installs into `~/.agents
 claude plugin eval . --no-publish --max-cost-usd 6 -j 4
 ```
 
-A full run is 12 short sessions. Each case lists the skill directories it loads under `plugins:`; add a case per new model-invoked skill, with a negative case beside it.
+A full run is 24 short sessions. Each case lists the skill directories it loads under `plugins:`; add a case per new model-invoked skill, with near-miss negative cases beside it: prompts that use the skill's trigger words but do not ask for the skill. A negative case needs no baseline, so run the negatives alone with `--case '<skill>-no-trigger-*' --ablation none` to halve their cost.
 
 ## Claude Code mods
 
