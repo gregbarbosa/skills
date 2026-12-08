@@ -8,6 +8,7 @@ Personal, reusable [Agent Skills](https://skills.sh) for AI coding agents: Claud
 | --- | --- |
 | `handoff` | Write a post-compact continuation prompt (done, in-flight, next, hard rules) to a new dated file under `~/.claude/handoffs/<repo>/` (outside every repo, so parallel agents never overwrite each other), then hand the user the `/compact` command. Use when context is running low mid-project or the user says "handoff". |
 | `afk` | `/afk` when you step away: the agent carries the current work to its one final gate (a merge, a release, a decision on numbers), decides reversible things itself, keeps a wake-up armed while it waits, and leaves one question. It never merges, releases or publishes for you. |
+| `civic-hygiene` | Review a project, feature or design that collects personal data, links data sets, or creates a new way to watch, score or restrict people. Returns a short report with a verdict and concrete changes; it recommends and never refuses the work. |
 | `transcribe` | Transcribe a video URL or a local audio/video file to text with `yt-dlp` and the MacWhisper CLI (`mw`). macOS only; needs MacWhisper.app with a model downloaded. |
 | `component-system-builder` | Stand up a closed-world component + agent-rules system for a platform (Electron, Astro, SwiftUI, …), or retrofit one onto an existing project through an audited, pass-by-pass loop. Makes AI-generated apps consistent by removing choices. |
 
