@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Generate a post-compact handoff prompt capturing current session state (done / in-flight / next / hard rules), save it as a new dated file outside the repo, then hand the user the /compact command to run. Use when the user says "handoff", "prep compact", "write a post-compact prompt", or context is running low mid-project.
+description: Generate a post-compact handoff prompt capturing current session state (done / in-flight / next / hard rules), save it as a new dated file outside the repo, then hand the user the /compact command to run. Use when the user says "handoff", "prep compact", "write a post-compact prompt", or context is running low mid-project. Not for a handoff note to another person or a plain session summary.
 argument-hint: "[what the next session should focus on]"
 ---
 
@@ -14,6 +14,9 @@ step is the user's.
 Several agents often work at once, across repos and worktrees. Every handoff
 is therefore its own file, named by time and topic, and belongs to the session
 that wrote it.
+
+If the user names a focus for the next session, build the IN-FLIGHT checklist
+around it and move other open work to "Then", so nothing is dropped.
 
 ## Where the file goes
 
@@ -52,7 +55,7 @@ ${HANDOFF_DIR:-$HOME/.claude/handoffs}/<repo>/<YYYY-MM-DD-HHMM>-<slug>.md
      files; each path in "Read first" exists. A mismatch means the world
      moved: the next session reports the drift to the user instead of acting.
    - "Read first": the 2-5 canonical files or notes that carry full state
-     (specs, runbooks, snapshots, brain notes). Paths absolute.
+     (specs, runbooks, snapshots, STATUS files). Paths absolute.
    - "State": what is DONE and verified, key ids, names and URLs, where
      restore points and baselines live.
    - "Hard rules": safety rules, verified gotchas, and user preferences
@@ -66,7 +69,7 @@ ${HANDOFF_DIR:-$HOME/.claude/handoffs}/<repo>/<YYYY-MM-DD-HHMM>-<slug>.md
    - "Then": the next 1-3 backlog items after the in-flight work.
 2. **Durability check**: anything in context but not on disk (unverified
    findings, decisions, ids) goes into the handoff or the proper tracker
-   (spec, STATUS file, brain, Notion) before compacting.
+   (spec, STATUS file, Notion) before compacting.
 3. **Print the handoff** in the reply so the user can review it.
 4. **Hand off the compact step.** Give the user the command with the file's
    absolute path:
@@ -100,6 +103,5 @@ compacts in turn, it writes a new handoff.
   other sessions' handoffs as they are, apart from marking one consumed when
   you resume from it.
 - The file follows the user's writing rules and carries no secrets or tokens.
-- Cleanup belongs to the close-out routine (for example `brain-wrap-session`):
-  consumed handoffs are deleted, and open ones older than 14 days go to the
-  user to keep or delete.
+- Cleanup belongs to session close-out: consumed handoffs are deleted, and
+  open ones older than 14 days go to the user to keep or delete.
