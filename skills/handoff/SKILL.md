@@ -105,5 +105,6 @@ compacts in turn, it writes a new handoff.
   other sessions' handoffs as they are, apart from the status and ticks on
   one you resume from.
 - The file follows the user's writing rules and carries no secrets or tokens.
-- Cleanup belongs to session close-out: consumed handoffs are deleted, and
-  open ones older than 14 days go to the user to keep or delete.
+- Cleanup belongs to session close-out: a consumed handoff is deleted only
+  when every IN-FLIGHT item is ticked. Consumed ones with unticked items, and
+  open ones, go to the user to keep or delete once they are older than 14 days.
