@@ -84,11 +84,13 @@ ${HANDOFF_DIR:-$HOME/.claude/handoffs}/<repo>/<YYYY-MM-DD-HHMM>-<slug>.md
 A session that resumes from a handoff runs its "Verify first" checks first.
 When they pass, or once the user has settled any drift they found, it sets
 the front matter `status: consumed`; a handoff whose checks failed stays
-`open`, so cleanup never deletes work nobody resumed. That one field is the
-only edit a session makes to a handoff it did not write.
+`open`, so cleanup never deletes work nobody resumed.
 
 Next it works the IN-FLIGHT checklist straight from the file, in order,
-without copying it into the harness's task list. A pending user decision is
+without copying it into the harness's task list, and ticks each item
+(`- [x]`) once it is done and checked, so an interrupted session can pick up
+at the first unchecked one. The status and those ticks are the only edits a
+session makes to a handoff it did not write. A pending user decision is
 asked before the work that depends on it. "Then" items wait until the
 in-flight work is done.
 
@@ -100,8 +102,8 @@ compacts in turn, it writes a new handoff.
 - The file is the source of truth, not the compaction summary; keep it
   self-contained (a fresh session with zero context must be able to act on it).
 - Each handoff belongs to the session that wrote it. Write new files; leave
-  other sessions' handoffs as they are, apart from marking one consumed when
-  you resume from it.
+  other sessions' handoffs as they are, apart from the status and ticks on
+  one you resume from.
 - The file follows the user's writing rules and carries no secrets or tokens.
 - Cleanup belongs to session close-out: consumed handoffs are deleted, and
   open ones older than 14 days go to the user to keep or delete.
